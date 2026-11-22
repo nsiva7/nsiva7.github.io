@@ -19,6 +19,32 @@
     <style>
         :root { --c1: #22d3ee; --c2: #c058ff; --c3: #ffb347; --grad: linear-gradient(110deg, #22d3ee, #a78bfa 50%, #ff5fa8); }
 
+
+        /* UniUI on TV and Wear OS */
+        .tv-stage { position: relative; }
+        .tv-frame { border-radius: 14px; padding: 10px; background: linear-gradient(160deg, #1b1d29, #0b0c12); box-shadow: 0 30px 70px -20px rgba(34, 211, 238, 0.35), 0 0 0 1px rgba(255,255,255,0.06); }
+        .tv-frame img { display: block; width: 100%; height: auto; border-radius: 6px; aspect-ratio: 16/9; object-fit: cover; transition: opacity 0.6s; }
+        .tv-stand { width: 34%; height: 10px; margin: 0 auto; border-radius: 0 0 10px 10px; background: linear-gradient(#22242f, #0d0e14); }
+        .tv-thumbs { display: flex; gap: 8px; justify-content: center; margin-top: 14px; flex-wrap: wrap; }
+        .tv-thumbs button { width: 78px; padding: 0; border: 2px solid transparent; border-radius: 8px; overflow: hidden; background: none; cursor: pointer; opacity: 0.65; transition: 0.25s; }
+        .tv-thumbs button.on, .tv-thumbs button:hover { opacity: 1; border-color: var(--c1); }
+        .tv-thumbs img { display: block; width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover; }
+        .watch-hero { display: grid; place-items: center; position: relative; padding: 26px 0; }
+        .watch-hero::before { content: ""; position: absolute; width: 360px; height: 360px; border-radius: 50%; background: radial-gradient(circle, rgba(167, 139, 250, 0.45), transparent 65%); filter: blur(20px); }
+        .watch { position: relative; width: 290px; aspect-ratio: 1; border-radius: 50%; padding: 15px; background: linear-gradient(145deg, #5b606b, #16181d 45%, #3a3e46); box-shadow: 0 40px 80px -24px rgba(0,0,0,0.8), inset 0 2px 3px rgba(255,255,255,0.25); }
+        .watch::after { content: ""; position: absolute; right: -10px; top: 42%; width: 14px; height: 46px; border-radius: 6px; background: linear-gradient(90deg, #2b2e35, #6b707a); }
+        .watch img { width: 100%; height: 100%; border-radius: 50%; display: block; background: #000; transition: opacity 0.5s; }
+        .face-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 18px; margin-top: 34px; }
+        .face-grid button { background: none; border: 0; padding: 0; cursor: pointer; color: inherit; text-align: center; font: inherit; }
+        .face-grid img { width: 100%; height: auto; aspect-ratio: 1; border-radius: 50%; display: block; box-shadow: 0 0 0 3px #22242c, 0 14px 30px -12px rgba(0,0,0,0.7); transition: transform 0.3s, box-shadow 0.3s; }
+        .face-grid button:hover img, .face-grid button.on img { transform: translateY(-4px) scale(1.04); box-shadow: 0 0 0 3px var(--c1), 0 18px 36px -12px rgba(34, 211, 238, 0.45); }
+        .face-grid span { display: block; margin-top: 8px; font-size: 0.9rem; font-weight: 600; }
+        .face-grid small { display: block; font-size: 0.72rem; opacity: 0.6; }
+        .face-grid .prem span::after { content: " ★"; color: var(--c3); }
+        .platform-badges { display: flex; gap: 10px; flex-wrap: wrap; margin: 14px 0 6px; }
+        .platform-badges span { font-size: 0.8rem; padding: 5px 11px; border-radius: 999px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); }
+        @media (max-width: 600px) { .watch { width: 230px; } .watch-hero::before { width: 280px; height: 280px; } .face-grid { grid-template-columns: repeat(3, 1fr); gap: 12px; } .tv-thumbs button { width: 64px; } }
+
         /* Hero: fanned theme phones */
         .fan { position: relative; height: 560px; width: 100%; display: grid; place-items: center; }
         .fan .phone { position: absolute; width: 220px; transition: transform 0.6s cubic-bezier(.2,.8,.2,1); }
@@ -120,6 +146,7 @@
     </div>
     <ul>
         <li><a href="#new">New</a></li>
+        <li><a href="#everywhere">TV &amp; Watch</a></li>
         <li><a href="#themes">Themes</a></li>
         <li><a href="#effects">Effects</a></li>
         <li><a href="#yours">Customise</a></li>
@@ -174,6 +201,71 @@
             <img src="img/intro-video.webp" alt="UniUI Launcher intro video" width="1280" height="720" loading="lazy">
             <span class="play"><i class="fas fa-play"></i></span>
         </button>
+    </div>
+</section>
+
+<!-- UniUI on the TV and the watch -->
+<section id="everywhere">
+    <div class="container">
+        <div class="head center reveal">
+            <span class="eyebrow">New · UniUI everywhere</span>
+            <h2 class="title">Your TV and your wrist, <span class="grad-text">the UniUI way.</span></h2>
+            <p class="lead2">The same calm, beautiful design, now on Android TV and Google TV, and as premium watch faces for Wear OS.</p>
+        </div>
+
+        <div class="feature-row reveal">
+            <div class="f-media tv-stage">
+                <div class="tv-frame"><img id="tvShot" src="img/tv/tv_uniui.webp" alt="UniUI TV home screen" width="960" height="540" loading="lazy"></div>
+                <div class="tv-stand"></div>
+                <div class="tv-thumbs" id="tvThumbs">
+                    <button class="on" data-src="img/tv/tv_uniui.webp" aria-label="UniUI"><img src="img/tv/tv_uniui.webp" alt="" loading="lazy"></button>
+                    <button data-src="img/tv/tv_lumen.webp" aria-label="Lumen"><img src="img/tv/tv_lumen.webp" alt="" loading="lazy"></button>
+                    <button data-src="img/tv/tv_horizon.webp" aria-label="Horizon"><img src="img/tv/tv_horizon.webp" alt="" loading="lazy"></button>
+                    <button data-src="img/tv/tv_ocean.webp" aria-label="Ocean"><img src="img/tv/tv_ocean.webp" alt="" loading="lazy"></button>
+                    <button data-src="img/tv/tv_meadow.webp" aria-label="Meadow"><img src="img/tv/tv_meadow.webp" alt="" loading="lazy"></button>
+                    <button data-src="img/tv/tv_bento.webp" aria-label="Bento"><img src="img/tv/tv_bento.webp" alt="" loading="lazy"></button>
+                </div>
+            </div>
+            <div class="f-copy">
+                <div class="icon"><i class="fas fa-tv"></i></div>
+                <h3>UniUI TV <small class="new">Android TV · Google TV</small></h3>
+                <p>A fast TV home screen built for the remote, with living themes that each bring their own layout: a painted landscape, a sea that moves, a sun that crosses the sky with the day.</p>
+                <ul class="ticks">
+                    <li>13 themes, from UniUI and Ocean to the nature homes Meadow, Horizon, Pine, Shore and Pebble</li>
+                    <li>Favourites, recent apps, your own rows, TV inputs, quick settings and a theme screen saver</li>
+                    <li>Weather beside the clock, Now playing, app lock and kids mode</li>
+                    <li>Light enough for budget TV boxes; free with the UniUI theme, Premium for every theme</li>
+                </ul>
+                <div class="actions" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+                    <a class="btn btn-primary magnetic" href="https://play.google.com/store/apps/details?id=siva.app.uniui.tv" target="_blank" rel="noopener"><i class="fab fa-google-play"></i> UniUI TV on Google Play</a>
+                    <a class="btn btn-ghost" href="tv-privacy-policy.html">Privacy</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="feature-row flip reveal">
+            <div class="f-media watch-hero">
+                <div class="watch"><img id="watchShot" src="img/watch/uniui.webp" alt="UniUI watch face" width="300" height="300"></div>
+            </div>
+            <div class="f-copy">
+                <div class="icon"><i class="fas fa-clock"></i></div>
+                <h3>UniUI Faces <small class="new">Wear OS</small></h3>
+                <p>Seventeen premium watch faces in one app. Pick one on your watch and it's on your wrist in a second, with its own colours, dials and complications to make it yours.</p>
+                <div class="platform-badges"><span>Pixel Watch</span><span>Galaxy Watch</span><span>Wear OS 6 and later</span></div>
+                <ul class="ticks">
+                    <li>The signature UniUI face: solid and glass numerals over a living aurora</li>
+                    <li>Luxe, Titan, Prism and Chrono: sunburst dials, gunmetal, giant type and a racing chronograph</li>
+                    <li>A designed always-on look for every face, kind to your battery</li>
+                    <li>Every face with Premium, monthly or yearly, with a 7-day free trial</li>
+                </ul>
+                <div class="actions" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+                    <a class="btn btn-primary magnetic" href="https://play.google.com/store/apps/details?id=siva.app.uniui.watch" target="_blank" rel="noopener"><i class="fab fa-google-play"></i> UniUI Faces on Google Play</a>
+                    <a class="btn btn-ghost" href="watch-privacy-policy.html">Privacy</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="face-grid reveal" id="faceGrid"></div>
     </div>
 </section>
 
@@ -645,6 +737,8 @@
         <span>© 2026 <a href="../index.html">Siva Nimmala</a></span>
         <nav aria-label="Footer">
             <a href="privacy-policy.html">Privacy Policy</a>
+            <a href="tv-privacy-policy.html">UniUI TV Privacy</a>
+            <a href="watch-privacy-policy.html">UniUI Faces Privacy</a>
             <a href="terms.html">Terms of Use</a>
             <a href="mailto:sivanimmaladev@gmail.com">Support</a>
             <a href="../index.html">About the developer</a>
@@ -790,6 +884,44 @@
         else if (!e.isIntersecting) running = false;
     }).observe(cv);
     addEventListener('resize', () => { size(); make(); });
+})();
+</script>
+
+<script>
+// UniUI TV screenshots and the watch face gallery.
+(function () {
+    var tvShot = document.getElementById('tvShot');
+    document.querySelectorAll('#tvThumbs button').forEach(function (b) {
+        b.addEventListener('click', function () {
+            document.querySelectorAll('#tvThumbs button').forEach(function (x) { x.classList.remove('on'); });
+            b.classList.add('on');
+            tvShot.style.opacity = 0;
+            setTimeout(function () { tvShot.src = b.dataset.src; tvShot.style.opacity = 1; }, 250);
+        });
+    });
+    var faces = [
+        ['uniui', 'UniUI', 'Signature', 1], ['luxe', 'Luxe', 'Dress watch', 1], ['titan', 'Titan', 'Tactical', 1],
+        ['prism', 'Prism', 'Big type', 1], ['chrono', 'Chrono', 'Chronograph', 1], ['lumen', 'Lumen', 'Landscape'],
+        ['gazette', 'Gazette', 'Newspaper'], ['aurora', 'Aurora', 'Activity rings'], ['pine', 'Pine', 'Nature'],
+        ['nocturne', 'Nocturne', 'Night'], ['ocean', 'Ocean', 'Analog'], ['horizon', 'Horizon', 'Sun path'],
+        ['bento', 'Bento', 'Tiles'], ['glow', 'Glow', 'Digital'], ['meadow', 'Meadow', 'Nature'],
+        ['shore', 'Shore', 'Analog'], ['pebble', 'Pebble', 'Calm']
+    ];
+    var grid = document.getElementById('faceGrid'), shot = document.getElementById('watchShot');
+    faces.forEach(function (f, i) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = (f[3] ? 'prem' : '') + (i === 0 ? ' on' : '');
+        b.innerHTML = '<img src="img/watch/' + f[0] + '.webp" alt="' + f[1] + ' watch face" loading="lazy" width="300" height="300"><span>' + f[1] + '</span><small>' + f[2] + '</small>';
+        b.addEventListener('click', function () {
+            grid.querySelectorAll('button').forEach(function (x) { x.classList.remove('on'); });
+            b.classList.add('on');
+            shot.style.opacity = 0;
+            setTimeout(function () { shot.src = 'img/watch/' + f[0] + '.webp'; shot.alt = f[1] + ' watch face'; shot.style.opacity = 1; }, 220);
+            shot.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+        grid.appendChild(b);
+    });
 })();
 </script>
 </body>
